@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape Room – Het geheim van het eerste trimester</title>
+  <style>
+    :root {
+      --bg-main: #fffbeb;
+      --bg-card: #ffffff;
+      --bg-subtle: #fef3c7;
+      --bg-muted: #f8fafc;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-light: #fde68a;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffedd5 50%, #e0f2fe 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 3px solid var(--primary-light);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      font-size: 1.8rem;
+      background: var(--bg-subtle);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 2px solid var(--primary-light);
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-box {
+      background: #1e293b;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-box.warning {
+      background: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: #0369a1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-top: 18px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-light);
+    }
+
+    .badge-blue {
+      background: var(--accent-light);
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    /* Code Tracker Bar */
+    .code-tracker {
+      background: #1e293b;
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .code-tracker-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .code-slots {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .code-slots {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .code-slot {
+      background: #334155;
+      border: 2px solid #475569;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .code-slot:hover {
+      border-color: #94a3b8;
+    }
+
+    .code-slot.active {
+      border-color: #fbbf24;
+      background: #3f3f46;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+    }
+
+    .code-slot.solved {
+      background: #14532d;
+      border-color: #22c55e;
+    }
+
+    .code-slot-label {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .code-slot-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .code-slot.solved .code-slot-val {
+      color: #86efac;
+    }
+
+    /* Navigation Tabs */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .nav-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.done {
+      background: var(--success-bg);
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    /* Form Inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .input-inline {
+      max-width: 140px;
+      display: inline-block;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Task Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .question-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .secret-box {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .secret-box h4 {
+      color: #b45309;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .feedback.err {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .hint-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      color: #1e3a8a;
+      font-size: 0.93rem;
+      display: none;
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    /* Wordsearch Grid */
+    .ws-wrapper {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 34px);
+      gap: 4px;
+      width: max-content;
+      margin: 0 auto;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      user-select: none;
+    }
+
+    .ws-cell {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .ws-cell:hover {
+      background: #fef3c7;
+    }
+
+    .ws-cell.selected {
+      background: #fde68a;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .ws-cell.found {
+      background: #bbf7d0;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    /* Order list (Opdracht 6) */
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+    }
+
+    .order-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Vault Inputs */
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 600px) {
+      .vault-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .vault-digit {
+      text-align: center;
+      font-size: 1.6rem !important;
+      font-weight: 800;
+      padding: 12px 4px !important;
+      border: 2px solid #94a3b8 !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 14px; }
+    .mt-4 { margin-top: 20px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 14px; }
+    .text-sm { font-size: 0.9rem; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .story-banner {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .role-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table.clean-table th, table.clean-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: left;
+    }
+
+    table.clean-table th {
+      background: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🔐</div>
+        <div>
+          <h1>Het geheim van het eerste trimester</h1>
+          <p>OKAN Taal- &amp; Samenwerkingsspel • 8 Opdrachten</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <div id="timerDisplay" class="timer-box">⏱️ 60:00</div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTimerPause()" id="pauseBtn">⏸️ Pauze</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Code Tracker -->
+    <section class="code-tracker" aria-label="Geheime code voortgang">
+      <div class="code-tracker-header">
+        <div>
+          <strong>🗝️ Onze geheime code (8 cijfers)</strong>
+          <span class="text-sm" style="color:#cbd5e1; display:block;">Klik op een vakje om naar de opdracht te gaan.</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" onclick="goToStep(9)">🔓 Naar de eindkluis</button>
+      </div>
+      <div class="code-slots" id="codeSlots"></div>
+    </section>
+
+    <!-- Step Navigation Pills -->
+    <nav class="nav-pills" id="navPills" aria-label="Navigatie opdrachten"></nav>
+
+    <!-- INTRO SCREEN (Step 0) -->
+    <section id="step-0" class="card">
+      <div class="flex-between mb-3">
+        <span class="badge">OKAN • 12–16 jaar • 60–75 minuten</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Oei! Er is een probleem! De directeur heeft een geheim kistje klaargemaakt voor het einde van het eerste trimester. In het kistje zit een verrassing voor jullie klas. Maar de sleutel is verdwenen! Om de verrassing te vinden, moeten jullie 8 opdrachten oplossen. Bij elke opdracht vinden jullie één cijfer. Met de 8 cijfers kunnen jullie de geheime code kraken. Kunnen jullie samenwerken?')">🔊 Lees voor</button>
+      </div>
+
+      <h2 style="font-size:1.55rem; margin-bottom:10px;">📦 Het verhaal van het verdwenen kistje</h2>
+      <div class="story-banner mb-3">
+        <p style="font-size:1.05rem;">
+          <strong>Oei! Er is een probleem!</strong><br />
+          De directeur heeft een geheim kistje klaargemaakt voor het einde van het eerste trimester.
+          In het kistje zit een verrassing voor jullie klas. <strong>Maar de sleutel is verdwenen!</strong><br /><br />
+          Om de verrassing te vinden, moeten jullie <strong>8 opdrachten</strong> oplossen.
+          Bij elke opdracht vinden jullie <strong>één cijfer</strong>. Met de 8 cijfers kunnen jullie de geheime code kraken!
+        </p>
+      </div>
+
+      <div class="question-box">
+        <h3 style="font-size:1.1rem; margin-bottom:6px;">🤝 Verdeel de rollen in jullie groep</h3>
+        <p class="text-sm text-muted">Samen zoeken • lezen • rekenen • nadenken • Nederlands spreken. Wissel de rollen af!</p>
+        <div class="role-grid">
+          <div class="role-card"><strong>📖 Lezer</strong><br /><span class="text-sm text-muted">Leest de opdracht hardop voor.</span></div>
+          <div class="role-card"><strong>✍️ Schrijver</strong><br /><span class="text-sm text-muted">Typt en vult de antwoorden in.</span></div>
+          <div class="role-card"><strong>🧮 Rekenaar</strong><br /><span class="text-sm text-muted">Telt de letters en cijfers.</span></div>
+          <div class="role-card"><strong>🔍 Speurder</strong><br /><span class="text-sm text-muted">Zoekt woorden en aanwijzingen.</span></div>
+          <div class="role-card"><strong>✅ Controleur</strong><br /><span class="text-sm text-muted">Controleert of alles klopt.</span></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <label for="timerChoice">⏱️ Kies de speeltijd voor de timer:</label>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <select id="timerChoice" style="max-width:240px;" onchange="setTimerMinutes(this.value)">
+            <option value="60" selected>60 minuten</option>
+            <option value="75">75 minuten</option>
+            <option value="0">Vrij spelen (geen aftelklok)</option>
+          </select>
+          <button type="button" class="btn btn-primary" onclick="startGame()">🚀 Start de Escape Room</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 1 (Step 1) -->
+    <section id="step-1" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 1 van 8 • Woordenschat &amp; speuren</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 1. De woordzoeker. Zoek de 5 woorden in het rooster. Ze staan horizontaal, verticaal of diagonaal. Sommige woorden kunnen achterstevoren staan.')">🔊 Lees voor</button>
+      </div>
+      <h2>🔍 Opdracht 1 – De woordzoeker</h2>
+      <p class="text-muted mb-3">Zoek de 5 woorden in het rooster (horizontaal, verticaal, diagonaal of achterstevoren). Je kan op letters in het rooster klikken om ze aan te duiden!</p>
+
+      <div class="ws-wrapper">
+        <div id="wordsearchGrid" class="ws-grid"></div>
+      </div>
+      <div style="text-align:center; margin-bottom:14px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="clearWordsearchSelection()">🧹 Wis markeringen in rooster</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="question-box">
+          <label for="q1_1">1. Een plaats waar je naartoe gaat om te leren:</label>
+          <input type="text" id="q1_1" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q1_2">2. Iemand die naast je in de klas zit:</label>
+          <input type="text" id="q1_2" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q1_3">3. De ik-vorm van het werkwoord onderwijzen:</label>
+          <input type="text" id="q1_3" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q1_4">4. Iemand die les geeft:</label>
+          <input type="text" id="q1_4" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box" style="grid-column: 1 / -1;">
+          <label for="q1_5">5. Wat je normaal maakt op school op dinsdag voor Thema:</label>
+          <input type="text" id="q1_5" placeholder="Typ het woord..." />
+        </div>
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 1</h4>
+        <p class="mb-2">Hoeveel letters heeft het woord dat je vond bij <strong>vraag 5</strong>? Dat is het cijfer van opdracht 1.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_1" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask1()">Controleer opdracht 1</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint1')">💡 Hint</button>
+        </div>
+        <div id="hint1" class="hint-box">
+          <strong>Hint:</strong><br />
+          1 = SCHOOL (rij 1) • 2 = KLASGENOOT (diagonaal) • 3 = ONDERWIJS (rij 12 achterstevoren) • 4 = LEERKRACHT (kolom 12) • 5 = TOETS (kolom 11, van onder naar boven). Tel de letters van woord 5!
+        </div>
+        <div id="fb1" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(0)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(2)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 2 (Step 2) -->
+    <section id="step-2" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 2 van 8 • Rekenen</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 2. De rekensleutel. Los de vijf oefeningen op. Neem daarna het antwoord van oefening 3 en tel de cijfers van dat antwoord op.')">🔊 Lees voor</button>
+      </div>
+      <h2>🧮 Opdracht 2 – De rekensleutel</h2>
+      <p class="text-muted mb-3">Los de 5 rekensommen op.</p>
+
+      <div class="grid-2">
+        <div class="question-box">
+          <label for="q2_1">1. 15 + 8 =</label>
+          <input type="number" id="q2_1" placeholder="Antwoord" />
+        </div>
+        <div class="question-box">
+          <label for="q2_2">2. 30 − 12 =</label>
+          <input type="number" id="q2_2" placeholder="Antwoord" />
+        </div>
+        <div class="question-box">
+          <label for="q2_3">3. 4 × 3 =</label>
+          <input type="number" id="q2_3" placeholder="Antwoord" />
+        </div>
+        <div class="question-box">
+          <label for="q2_4">4. 24 : 4 =</label>
+          <input type="number" id="q2_4" placeholder="Antwoord" />
+        </div>
+        <div class="question-box">
+          <label for="q2_5">5. 9 + 9 =</label>
+          <input type="number" id="q2_5" placeholder="Antwoord" />
+        </div>
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 2</h4>
+        <p class="mb-2">Neem het antwoord van <strong>oefening 3</strong>. Tel de cijfers van dat antwoord op (bijvoorbeeld: 14 → 1 + 4 = 5). Dat is jullie tweede cijfer.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_2" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask2()">Controleer opdracht 2</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint2')">💡 Hint</button>
+        </div>
+        <div id="hint2" class="hint-box">
+          <strong>Hint:</strong> 4 × 3 = 12. Tel nu de twee cijfers van 12 bij elkaar op: 1 + 2 = ...
+        </div>
+        <div id="fb2" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(3)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 3 (Step 3) -->
+    <section id="step-3" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 3 van 8 • Woordenschat &amp; verbanden</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 3. Wat hoort bij elkaar? Verbind het woord met de juiste betekenis. Kies de juiste letter bij elk woord.')">🔊 Lees voor</button>
+      </div>
+      <h2>🔗 Opdracht 3 – Wat hoort bij elkaar?</h2>
+      <p class="text-muted mb-3">Kies bij elk woord de juiste betekenis (A, B, C, D of E).</p>
+
+      <table class="clean-table mb-3">
+        <thead>
+          <tr>
+            <th>Woord</th>
+            <th>Kies de juiste betekenis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Maandag</strong></td>
+            <td>
+              <select id="q3_1">
+                <option value="">-- Kies een betekenis --</option>
+                <option value="A">A. Je eet hier.</option>
+                <option value="B">B. Je schrijft of tekent hiermee.</option>
+                <option value="C">C. Eerste schooldag van de week.</option>
+                <option value="D">D. Je steekt je boeken hierin.</option>
+                <option value="E">E. Plaats waar je les volgt.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. Boekentas</strong></td>
+            <td>
+              <select id="q3_2">
+                <option value="">-- Kies een betekenis --</option>
+                <option value="A">A. Je eet hier.</option>
+                <option value="B">B. Je schrijft of tekent hiermee.</option>
+                <option value="C">C. Eerste schooldag van de week.</option>
+                <option value="D">D. Je steekt je boeken hierin.</option>
+                <option value="E">E. Plaats waar je les volgt.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. Potlood</strong></td>
+            <td>
+              <select id="q3_3">
+                <option value="">-- Kies een betekenis --</option>
+                <option value="A">A. Je eet hier.</option>
+                <option value="B">B. Je schrijft of tekent hiermee.</option>
+                <option value="C">C. Eerste schooldag van de week.</option>
+                <option value="D">D. Je steekt je boeken hierin.</option>
+                <option value="E">E. Plaats waar je les volgt.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. Klas</strong></td>
+            <td>
+              <select id="q3_4">
+                <option value="">-- Kies een betekenis --</option>
+                <option value="A">A. Je eet hier.</option>
+                <option value="B">B. Je schrijft of tekent hiermee.</option>
+                <option value="C">C. Eerste schooldag van de week.</option>
+                <option value="D">D. Je steekt je boeken hierin.</option>
+                <option value="E">E. Plaats waar je les volgt.</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>5. Refter</strong></td>
+            <td>
+              <select id="q3_5">
+                <option value="">-- Kies een betekenis --</option>
+                <option value="A">A. Je eet hier.</option>
+                <option value="B">B. Je schrijft of tekent hiermee.</option>
+                <option value="C">C. Eerste schooldag van de week.</option>
+                <option value="D">D. Je steekt je boeken hierin.</option>
+                <option value="E">E. Plaats waar je les volgt.</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 3</h4>
+        <p class="mb-2">Hoeveel letters heeft het woord dat bij <strong>letter E</strong> (<em>Plaats waar je les volgt</em>) past? Dat is jullie derde cijfer.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_3" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask3()">Controleer opdracht 3</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint3')">💡 Hint</button>
+        </div>
+        <div id="hint3" class="hint-box">
+          <strong>Hint:</strong> Bij letter E (Plaats waar je les volgt) hoort het woord <strong>KLAS</strong>. Tel hoeveel letters K-L-A-S heeft.
+        </div>
+        <div id="fb3" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(4)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 4 (Step 4) -->
+    <section id="step-4" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 4 van 8 • Lezen en begrijpen</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Een gewone schooldag. Sara komt om 8 uur op school. Eerst heeft ze Nederlands. Daarna heeft ze Wiskunde. Om 12 uur eet ze haar boterhammen. In de namiddag heeft ze Sport. Om 15 uur gaat ze naar huis.')">🔊 Lees tekst voor</button>
+      </div>
+      <h2>📖 Opdracht 4 – De geheime boodschap</h2>
+
+      <div class="story-banner mb-3">
+        <h3 style="margin-bottom:6px;">Een gewone schooldag</h3>
+        <p>
+          Sara komt om <strong>8 uur</strong> op school.<br />
+          Eerst heeft ze <strong>Nederlands</strong>.<br />
+          Daarna heeft ze <strong>Wiskunde</strong>.<br />
+          Om 12 uur eet ze haar <strong>boterhammen</strong>.<br />
+          In de namiddag heeft ze <strong>Sport</strong>.<br />
+          Om <strong>15 uur</strong> gaat ze naar huis.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="question-box">
+          <label for="q4_1">1. Hoe laat komt Sara op school?</label>
+          <input type="text" id="q4_1" placeholder="Bijv. 8 uur" />
+        </div>
+        <div class="question-box">
+          <label for="q4_2">2. Welk vak heeft ze eerst?</label>
+          <input type="text" id="q4_2" placeholder="Typ het vak..." />
+        </div>
+        <div class="question-box">
+          <label for="q4_3">3. Wat eet Sara om 12 uur?</label>
+          <input type="text" id="q4_3" placeholder="Typ het antwoord..." />
+        </div>
+        <div class="question-box">
+          <label for="q4_4">4. Welk vak heeft ze in de namiddag?</label>
+          <input type="text" id="q4_4" placeholder="Typ het vak..." />
+        </div>
+        <div class="question-box">
+          <label for="q4_5">5. Hoe laat gaat ze naar huis?</label>
+          <input type="text" id="q4_5" placeholder="Bijv. 15 uur" />
+        </div>
+        <div class="question-box">
+          <label for="q4_6">6. Hoeveel uren is Sara op school?</label>
+          <input type="number" id="q4_6" placeholder="Aantal uren" />
+        </div>
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 4</h4>
+        <p class="mb-2">Wat is het antwoord op <strong>vraag 6</strong>? Dat is het vierde cijfer.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_4" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask4()">Controleer opdracht 4</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint4')">💡 Hint</button>
+        </div>
+        <div id="hint4" class="hint-box">
+          <strong>Hint:</strong> Sara komt om 8 uur en gaat om 15 uur naar huis. Reken uit: 15 − 8 = ...
+        </div>
+        <div id="fb4" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(3)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(5)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 5 (Step 5) -->
+    <section id="step-5" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 5 van 8 • Logica &amp; woordenschat</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 5. De drie raadsels. Raadsel 1: Ik heb vier poten, maar ik kan niet lopen. Je zit op mij in de klas. Wat ben ik? Raadsel 2: Ik heb bladzijden, maar ik ben geen boom. Je kan mij lezen. Wat ben ik? Raadsel 3: Ik ben bruin van buiten, geel of groen van binnen. Je eet mij op. Wat ben ik?')">🔊 Lees raadsels voor</button>
+      </div>
+      <h2>🧩 Opdracht 5 – De drie raadsels</h2>
+      <p class="text-muted mb-3">Los de drie raadsels op en schrijf telkens één woord op.</p>
+
+      <div class="question-box">
+        <label for="q5_1">Raadsel 1: Ik heb vier poten, maar ik kan niet lopen. Je zit op mij in de klas. Wat ben ik?</label>
+        <input type="text" id="q5_1" placeholder="Typ één woord..." />
+      </div>
+
+      <div class="question-box">
+        <label for="q5_2">Raadsel 2: Ik heb bladzijden, maar ik ben geen boom. Je kan mij lezen. Wat ben ik?</label>
+        <input type="text" id="q5_2" placeholder="Typ één woord..." />
+      </div>
+
+      <div class="question-box">
+        <label for="q5_3">Raadsel 3: Ik ben bruin van buiten, geel of groen van binnen. Je eet mij op. Wat ben ik?</label>
+        <input type="text" id="q5_3" placeholder="Typ één woord..." />
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 5</h4>
+        <p class="mb-2">
+          1. Tel de letters van raadsel 1 + letters van raadsel 2 + letters van raadsel 3.<br />
+          2. Tel daarna de cijfers van die uitkomst bij elkaar op. Dat is het vijfde cijfer.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_5" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask5()">Controleer opdracht 5</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint5')">💡 Hint</button>
+        </div>
+        <div id="hint5" class="hint-box">
+          <strong>Hint:</strong> De antwoorden zijn <strong>STOEL</strong> (5 letters), <strong>BOEK</strong> (4 letters) en <strong>KIWI</strong> (4 letters).<br />
+          5 + 4 + 4 = 13. Tel nu de cijfers van 13 op: 1 + 3 = ...
+        </div>
+        <div id="fb5" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(4)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(6)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 6 (Step 6) -->
+    <section id="step-6" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 6 van 8 • Taal &amp; logisch denken</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 6. De juiste volgorde. Zet de gebeurtenissen van de dag in een logische volgorde. Wat gebeurt er eerst?')">🔊 Lees voor</button>
+      </div>
+      <h2>📋 Opdracht 6 – De juiste volgorde</h2>
+      <p class="text-muted mb-3">Zet de 5 zinnen in de juiste volgorde van de dag (van ’s morgens tot ’s avonds). Gebruik de pijltjes omhoog en omlaag.</p>
+
+      <div id="orderList"></div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 6</h4>
+        <p class="mb-2">Wat gebeurt er <strong>eerst</strong> (nummer 1)? Hoeveel <strong>woorden</strong> telt die eerste zin? Dat is jullie zesde cijfer.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_6" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask6()">Controleer opdracht 6</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint6')">💡 Hint</button>
+        </div>
+        <div id="hint6" class="hint-box">
+          <strong>Hint:</strong> De dag begint met: <em>"Ik sta op."</em> Tel hoeveel woorden deze zin heeft!
+        </div>
+        <div id="fb6" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(5)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(7)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 7 (Step 7) -->
+    <section id="step-7" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 7 van 8 • Woordenschat</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 7. De emoji-code. Kijk naar de emoji en schrijf het juiste woord op.')">🔊 Lees voor</button>
+      </div>
+      <h2>😀 Opdracht 7 – De emoji-code</h2>
+      <p class="text-muted mb-3">Kijk naar de emoji’s en typ het juiste Nederlandse woord.</p>
+
+      <div class="grid-2">
+        <div class="question-box">
+          <label for="q7_1">🏫 Je leert hier:</label>
+          <input type="text" id="q7_1" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q7_2">✏️ Je schrijft hiermee:</label>
+          <input type="text" id="q7_2" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q7_3">📚 Je leest deze:</label>
+          <input type="text" id="q7_3" placeholder="Typ het woord..." />
+        </div>
+        <div class="question-box">
+          <label for="q7_4">👩‍🏫 Deze persoon geeft les:</label>
+          <input type="text" id="q7_4" placeholder="Typ het woord..." />
+        </div>
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 7</h4>
+        <p class="mb-2">Hoeveel <strong>medeklinkers</strong> (alle letters behalve a, e, i, o, u) heeft het woord bij <strong>✏️</strong>? Dat is jullie zevende cijfer.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_7" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask7()">Controleer opdracht 7</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint7')">💡 Hint</button>
+        </div>
+        <div id="hint7" class="hint-box">
+          <strong>Hint:</strong> Het woord bij ✏️ is <strong>POTLOOD</strong>. De medeklinkers zijn P - T - L - D. Hoeveel zijn dat er?
+        </div>
+        <div id="fb7" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(6)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-success" onclick="goToStep(8)">Volgende opdracht ➡️</button>
+      </div>
+    </section>
+
+    <!-- OPDRACHT 8 (Step 8) -->
+    <section id="step-8" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge">Opdracht 8 van 8 • Alfabet &amp; logisch denken</span>
+        <button type="button" class="btn btn-accent btn-sm" onclick="speakText('Opdracht 8. De geheime lettercode. Elke letter komt overeen met een getal. A is 1, B is 2, C is 3, enzovoort. Ontcijfer de woorden.')">🔊 Lees voor</button>
+      </div>
+      <h2>🔢 Opdracht 8 – De geheime lettercode</h2>
+      <p class="text-muted mb-2">Elke letter komt overeen met een getal: <strong>A = 1, B = 2, C = 3, D = 4, ...</strong></p>
+
+      <div class="question-box text-sm" style="background:#f1f5f9; letter-spacing:0.3px;">
+        <strong>Alfabet-hulp:</strong><br />
+        A=1 • B=2 • C=3 • D=4 • E=5 • F=6 • G=7 • H=8 • I=9 • J=10 • K=11 • L=12 • M=13 • N=14 • O=15 • P=16 • Q=17 • R=18 • S=19 • T=20 • U=21 • V=22 • W=23 • X=24 • Y=25 • Z=26
+      </div>
+
+      <div class="question-box">
+        <label for="q8_1">Woord 1: &nbsp; 19 – 3 – 8 – 15 – 15 – 12</label>
+        <input type="text" id="q8_1" placeholder="Typ het woord..." />
+      </div>
+      <div class="question-box">
+        <label for="q8_2">Woord 2: &nbsp; 2 – 15 – 5 – 11</label>
+        <input type="text" id="q8_2" placeholder="Typ het woord..." />
+      </div>
+      <div class="question-box">
+        <label for="q8_3">Woord 3: &nbsp; 11 – 12 – 1 – 19</label>
+        <input type="text" id="q8_3" placeholder="Typ het woord..." />
+      </div>
+
+      <div class="secret-box">
+        <h4>🔐 Geheim cijfer 8</h4>
+        <p class="mb-2">Schrijf <strong>OKER</strong> in de cijfercode. Het laatste cijfer is de uitkomst van <strong>O : E</strong> (deel het getal van letter O door het getal van letter E).</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="number" id="digit_8" class="input-inline" min="0" max="9" placeholder="?" />
+          <button type="button" class="btn btn-primary" onclick="checkTask8()">Controleer opdracht 8</button>
+          <button type="button" class="btn btn-secondary" onclick="toggleHint('hint8')">💡 Hint</button>
+        </div>
+        <div id="hint8" class="hint-box">
+          <strong>Hint:</strong> In het alfabet is <strong>O = 15</strong> en <strong>E = 5</strong>. Reken uit: 15 : 5 = ...
+        </div>
+        <div id="fb8" class="feedback"></div>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(7)">⬅️ Vorige</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(9)">🔓 Ga naar de eindkluis ➡️</button>
+      </div>
+    </section>
+
+    <!-- EINDKLUIS (Step 9) -->
+    <section id="step-9" class="card hidden">
+      <div class="flex-between mb-2">
+        <span class="badge badge-blue">Eindopdracht • Kraak het slot</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="fillVaultFromTracker()">📥 Vul verzamelde cijfers in</button>
+      </div>
+      <h2>🔐 De geheime eindkluis</h2>
+      <p class="text-muted mb-3">Vul alle 8 gevonden cijfers in het slot in en klik op <strong>Open het kistje</strong>!</p>
+
+      <div class="vault-grid" id="vaultInputs"></div>
+
+      <div style="text-align:center; margin-top:16px;">
+        <button type="button" class="btn btn-primary" style="font-size:1.1rem; padding:12px 24px;" onclick="checkFinalVault()">🗝️ Open het kistje!</button>
+      </div>
+
+      <div id="vaultFeedback" class="feedback"></div>
+
+      <div id="victoryBox" class="story-banner mt-4 hidden" style="text-align:center; border-color:#16a34a; background:linear-gradient(135deg, #dcfce7, #fef9c3);">
+        <div style="font-size:3rem;">🎉🏆🎉</div>
+        <h2 style="color:#166534; font-size:1.7rem; margin:8px 0;">PROFICIAT!</h2>
+        <p style="font-size:1.1rem; color:#14532d; max-width:620px; margin:0 auto 14px;">
+          Jullie hebben het geheim opgelost! Jullie hebben goed samengewerkt, gelezen, gerekend en Nederlands gebruikt.<br />
+          <strong>Jullie mogen trots zijn op jezelf! Geniet van jullie vakantie!</strong>
+        </p>
+        <p id="finalTimeNote" class="font-bold" style="color:#166534;"></p>
+        <button type="button" class="btn btn-accent mt-2" onclick="speakText('Proficiat! Jullie hebben het geheim opgelost. Jullie hebben goed samengewerkt, gelezen, gerekend en Nederlands gebruikt. Jullie mogen trots zijn op jezelf! Geniet van jullie vakantie!')">🔊 Lees boodschap voor</button>
+      </div>
+
+      <div class="flex-between mt-4">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(8)">⬅️ Terug naar opdracht 8</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAllProgress()">🔄 Spel opnieuw starten</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Teacher Modal -->
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="modal-card">
+      <div class="flex-between mb-3">
+        <h3 id="teacherModalTitle">🔑 Handleiding &amp; Antwoordenblad (Leerkracht)</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeTeacherModal()">✖ Sluiten</button>
+      </div>
+
+      <div id="teacherPinView">
+        <p class="text-muted mb-2">Voer de leerkracht-pincode in om het antwoordenblad te openen (standaard: <strong>1234</strong>).</p>
+        <div style="display:flex; gap:10px; max-width:320px;">
+          <input type="password" id="teacherPinInput" placeholder="Pincode (1234)" onkeydown="if(event.key==='Enter') unlockTeacher()" />
+          <button type="button" class="btn btn-primary" onclick="unlockTeacher()">Open</button>
+        </div>
+        <p id="pinError" class="text-sm mt-2 hidden" style="color:#dc2626; font-weight:700;">Onjuiste pincode. Probeer 1234.</p>
+      </div>
+
+      <div id="teacherContentView" class="hidden">
+        <div class="story-banner mb-3">
+          <strong>Eindcode voor het slot:</strong> <span style="font-size:1.25rem; font-weight:800;">5 – 3 – 4 – 7 – 4 – 3 – 4 – 3</span> (53474343)
+        </div>
+
+        <table class="clean-table text-sm">
+          <thead>
+            <tr>
+              <th>Opdracht</th>
+              <th>Oplossingen</th>
+              <th>Cijfer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Woordzoeker</strong></td>
+              <td>1. SCHOOL • 2. KLASGENOOT • 3. ONDERWIJS • 4. LEERKRACHT • 5. TOETS (5 letters)</td>
+              <td><strong>5</strong></td>
+            </tr>
+            <tr>
+              <td><strong>2. Rekensleutel</strong></td>
+              <td>1) 23 • 2) 18 • 3) 12 (1 + 2 = 3) • 4) 6 • 5) 18</td>
+              <td><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td><strong>3. Wat hoort bij elkaar?</strong></td>
+              <td>1=C, 2=D, 3=B, 4=E (KLAS = 4 letters), 5=A</td>
+              <td><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4. Geheime boodschap</strong></td>
+              <td>1) 8 uur • 2) Nederlands • 3) Boterhammen • 4) Sport • 5) 15 uur • 6) 7 uur</td>
+              <td><strong>7</strong></td>
+            </tr>
+            <tr>
+              <td><strong>5. Drie raadsels</strong></td>
+              <td>STOEL (5) + BOEK (4) + KIWI (4) = 13 → 1 + 3 = 4</td>
+              <td><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td><strong>6. Juiste volgorde</strong></td>
+              <td>1. Ik sta op. (3 woorden) → 2. Wassen/tanden → 3. Naar school → 4. Eten OKAN → 5. Slapen</td>
+              <td><strong>3</strong></td>
+            </tr>
+            <tr>
+              <td><strong>7. Emoji-code</strong></td>
+              <td>School, potlood (4 medeklinkers: p, t, l, d), boeken, leerkracht</td>
+              <td><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td><strong>8. Lettercode</strong></td>
+              <td>SCHOOL, BOEK, KLAS • O : E = 15 : 5 = 3</td>
+              <td><strong>3</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="question-box mt-3 text-sm">
+          <strong>💡 Tips voor differentiatie in de klas:</strong>
+          <ul style="margin-left:18px; margin-top:6px;">
+            <li>Gebruik de knop <em>🔊 Lees voor</em> bij moeilijke instructies of lees samen hardop.</li>
+            <li>Laat leerlingen antwoorden aanwijzen of mondeling overleggen als typen lastig is.</li>
+            <li>Wissel de 5 teamrollen (lezer, schrijver, rekenaar, speurder, controleur) om de 2 opdrachten.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_CODE = [5, 3, 4, 7, 4, 3, 4, 3];
+    let currentStep = 0;
+    let solvedDigits = [null, null, null, null, null, null, null, null];
+
+    // Timer state
+    let totalSeconds = 60 * 60;
+    let timerEnabled = true;
+    let timerPaused = false;
+    let timerInterval = null;
+
+    // Wordsearch matrix (12x12)
+    const WS_LETTERS = [
+      ['S','C','H','O','O','L','F','N','W','N','U','L'],
+      ['K','J','P','G','P','Q','F','Q','Q','H','A','E'],
+      ['A','L','L','S','N','C','E','Z','H','H','W','E'],
+      ['B','N','A','Y','Z','N','T','O','B','K','T','R'],
+      ['R','P','W','S','D','U','L','A','E','Y','O','K'],
+      ['C','D','A','O','G','F','R','Y','K','M','E','R'],
+      ['P','E','F','V','B','E','P','H','C','Z','T','A'],
+      ['G','G','V','V','Z','Z','N','S','Y','C','S','C'],
+      ['D','R','P','R','M','G','K','O','E','R','N','H'],
+      ['J','L','O','Q','M','K','P','M','O','I','A','T'],
+      ['C','F','W','W','P','A','P','C','R','T','T','Y'],
+      ['Q','H','S','S','J','I','W','R','E','D','N','O']
+    ];
+
+    // Order items for Task 6
+    let orderSentences = [
+      { id: 4, text: "Ik eet samen met de andere leerlingen van Okan Oker en Okan Oranje." },
+      { id: 1, text: "Ik sta op." },
+      { id: 5, text: "Ik ga slapen." },
+      { id: 3, text: "Ik ga naar school." },
+      { id: 2, text: "Ik was mij en ik poets mijn tanden." }
+    ];
+
+    function init() {
+      renderCodeSlots();
+      renderNavPills();
+      renderWordsearch();
+      renderOrderList();
+      renderVaultInputs();
+      updateTimerDisplay();
+    }
+
+    // Navigation
+    function goToStep(step) {
+      currentStep = step;
+      for (let i = 0; i <= 9; i++) {
+        const el = document.getElementById('step-' + i);
+        if (el) {
+          if (i === step) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      }
+      if (step === 9) {
+        fillVaultFromTracker();
+      }
+      renderCodeSlots();
+      renderNavPills();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startGame() {
+      startTimer();
+      goToStep(1);
+    }
+
+    function renderCodeSlots() {
+      const container = document.getElementById('codeSlots');
+      container.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const slot = document.createElement('div');
+        const isSolved = solvedDigits[i] !== null;
+        slot.className = 'code-slot' + (currentStep === i + 1 ? ' active' : '') + (isSolved ? ' solved' : '');
+        slot.onclick = () => goToStep(i + 1);
+        slot.innerHTML = `
+          <span class="code-slot-label">Opdr. ${i + 1}</span>
+          <span class="code-slot-val">${isSolved ? solvedDigits[i] : '?'}</span>
+        `;
+        container.appendChild(slot);
+      }
+    }
+
+    function renderNavPills() {
+      const container = document.getElementById('navPills');
+      const labels = ['Start', '1. Woorden', '2. Rekenen', '3. Verbinden', '4. Lezen', '5. Raadsels', '6. Volgorde', '7. Emoji', '8. Lettercode', '🔓 Kluis'];
+      container.innerHTML = '';
+      labels.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isDone = idx >= 1 && idx <= 8 && solvedDigits[idx - 1] !== null;
+        btn.className = 'nav-pill' + (currentStep === idx ? ' active' : '') + (isDone ? ' done' : '');
+        btn.textContent = (isDone ? '✅ ' : '') + label;
+        btn.onclick = () => goToStep(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    // Timer
+    function setTimerMinutes(mins) {
+      const m = parseInt(mins, 10);
+      if (m === 0) {
+        timerEnabled = false;
+        document.getElementById('timerDisplay').textContent = '⏱️ Vrij spel';
+        document.getElementById('timerDisplay').classList.remove('warning');
+      } else {
+        timerEnabled = true;
+        totalSeconds = m * 60;
+        updateTimerDisplay();
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (!timerEnabled) return;
+      timerPaused = false;
+      document.getElementById('pauseBtn').textContent = '⏸️ Pauze';
+      timerInterval = setInterval(() => {
+        if (!timerPaused && timerEnabled && totalSeconds > 0) {
+          totalSeconds--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (!timerEnabled) return;
+      if (!timerInterval) {
+        startTimer();
+        return;
+      }
+      timerPaused = !timerPaused;
+      document.getElementById('pauseBtn').textContent = timerPaused ? '▶️ Hervat' : '⏸️ Pauze';
+    }
+
+    function updateTimerDisplay() {
+      const box = document.getElementById('timerDisplay');
+      if (!timerEnabled) {
+        box.textContent = '⏱️ Vrij spel';
+        return;
+      }
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      box.textContent = `⏱️ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (totalSeconds <= 300 && totalSeconds > 0) {
+        box.classList.add('warning');
+      } else {
+        box.classList.remove('warning');
+      }
+    }
+
+    // Speech synthesis (Dutch)
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Voorlezen wordt niet ondersteund in deze browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'nl-BE';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Helpers
+    function norm(str) {
+      return (str || '').toString().trim().toLowerCase().replace(/[.!?]/g, '');
+    }
+
+    function showFeedback(id, ok, msg) {
+      const el = document.getElementById(id);
+      el.className = 'feedback show ' + (ok ? 'ok' : 'err');
+      el.innerHTML = msg;
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+    }
+
+    function recordSolved(taskIndex, digit) {
+      solvedDigits[taskIndex] = digit;
+      renderCodeSlots();
+      renderNavPills();
+    }
+
+    // Task 1: Wordsearch
+    function renderWordsearch() {
+      const grid = document.getElementById('wordsearchGrid');
+      grid.innerHTML = '';
+      WS_LETTERS.forEach((row, r) => {
+        row.forEach((letter, c) => {
+          const cell = document.createElement('div');
+          cell.className = 'ws-cell';
+          cell.textContent = letter;
+          cell.onclick = () => cell.classList.toggle('selected');
+          grid.appendChild(cell);
+        });
+      });
+    }
+
+    function clearWordsearchSelection() {
+      document.querySelectorAll('.ws-cell.selected').forEach(c => c.classList.remove('selected'));
+    }
+
+    function checkTask1() {
+      const w1 = norm(document.getElementById('q1_1').value);
+      const w2 = norm(document.getElementById('q1_2').value);
+      const w3 = norm(document.getElementById('q1_3').value);
+      const w4 = norm(document.getElementById('q1_4').value);
+      const w5 = norm(document.getElementById('q1_5').value);
+      const d = parseInt(document.getElementById('digit_1').value, 10);
+
+      const wordsOk = (w1 === 'school') && (w2 === 'klasgenoot') && (w3 === 'onderwijs') && (w4 === 'leerkracht') && (w5 === 'toets');
+
+      if (!wordsOk) {
+        showFeedback('fb1', false, '❌ Kijk de 5 woorden nog eens goed na. Controleer de spelling of gebruik de hint.');
+        return;
+      }
+      if (d !== 5) {
+        showFeedback('fb1', false, '⚠️ De 5 woorden zijn juist! Tel nu de letters van het 5e woord (<strong>TOETS</strong>) voor het geheime cijfer.');
+        return;
+      }
+      recordSolved(0, 5);
+      showFeedback('fb1', true, '✅ Super! Alle woorden zijn juist en het geheime cijfer is <strong>5</strong>!');
+    }
+
+    // Task 2: Math
+    function checkTask2() {
+      const a1 = parseInt(document.getElementById('q2_1').value, 10);
+      const a2 = parseInt(document.getElementById('q2_2').value, 10);
+      const a3 = parseInt(document.getElementById('q2_3').value, 10);
+      const a4 = parseInt(document.getElementById('q2_4').value, 10);
+      const a5 = parseInt(document.getElementById('q2_5').value, 10);
+      const d = parseInt(document.getElementById('digit_2').value, 10);
+
+      if (a1 !== 23 || a2 !== 18 || a3 !== 12 || a4 !== 6 || a5 !== 18) {
+        showFeedback('fb2', false, '❌ Eén of meer rekensommen kloppen nog niet. Reken nog eens samen na!');
+        return;
+      }
+      if (d !== 3) {
+        showFeedback('fb2', false, '⚠️ De sommen zijn juist! Bij oefening 3 heb je <strong>12</strong>. Tel de cijfers van 12 op (1 + 2).');
+        return;
+      }
+      recordSolved(1, 3);
+      showFeedback('fb2', true, '✅ Knap gerekend! Het tweede geheime cijfer is <strong>3</strong>!');
+    }
+
+    // Task 3: Matching
+    function checkTask3() {
+      const m1 = document.getElementById('q3_1').value;
+      const m2 = document.getElementById('q3_2').value;
+      const m3 = document.getElementById('q3_3').value;
+      const m4 = document.getElementById('q3_4').value;
+      const m5 = document.getElementById('q3_5').value;
+      const d = parseInt(document.getElementById('digit_3').value, 10);
+
+      if (m1 !== 'C' || m2 !== 'D' || m3 !== 'B' || m4 !== 'E' || m5 !== 'A') {
+        showFeedback('fb3', false, '❌ Nog niet alle verbindingen zijn juist. Lees elke betekenis goed na.');
+        return;
+      }
+      if (d !== 4) {
+        showFeedback('fb3', false, '⚠️ Alle verbindingen kloppen! Tel nu hoeveel letters het woord bij letter E (<strong>KLAS</strong>) heeft.');
+        return;
+      }
+      recordSolved(2, 4);
+      showFeedback('fb3', true, '✅ Goed verbonden! KLAS telt <strong>4</strong> letters. Jullie derde cijfer is <strong>4</strong>!');
+    }
+
+    // Task 4: Reading
+    function checkTask4() {
+      const r1 = norm(document.getElementById('q4_1').value);
+      const r2 = norm(document.getElementById('q4_2').value);
+      const r3 = norm(document.getElementById('q4_3').value);
+      const r4 = norm(document.getElementById('q4_4').value);
+      const r5 = norm(document.getElementById('q4_5').value);
+      const r6 = parseInt(document.getElementById('q4_6').value, 10);
+      const d = parseInt(document.getElementById('digit_4').value, 10);
+
+      const ok1 = r1.includes('8');
+      const ok2 = r2 === 'nederlands';
+      const ok3 = r3.includes('boterham');
+      const ok4 = r4 === 'sport';
+      const ok5 = r5.includes('15');
+      const ok6 = r6 === 7;
+
+      if (!ok1 || !ok2 || !ok3 || !ok4 || !ok5 || !ok6) {
+        showFeedback('fb4', false, '❌ Controleer je antwoorden op de tekst over Sara nog eens goed.');
+        return;
+      }
+      if (d !== 7) {
+        showFeedback('fb4', false, '⚠️ Alle antwoorden zijn juist! Vul het antwoord van vraag 6 ook in als geheim cijfer.');
+        return;
+      }
+      recordSolved(3, 7);
+      showFeedback('fb4', true, '✅ Goed gelezen! Sara is <strong>7</strong> uur op school. Het vierde cijfer is <strong>7</strong>!');
+    }
+
+    // Task 5: Riddles
+    function checkTask5() {
+      const r1 = norm(document.getElementById('q5_1').value);
+      const r2 = norm(document.getElementById('q5_2').value);
+      const r3 = norm(document.getElementById('q5_3').value);
+      const d = parseInt(document.getElementById('digit_5').value, 10);
+
+      const ok1 = r1 === 'stoel' || r1 === 'een stoel';
+      const ok2 = r2 === 'boek' || r2 === 'een boek';
+      const ok3 = r3 === 'kiwi' || r3 === 'een kiwi';
+
+      if (!ok1 || !ok2 || !ok3) {
+        showFeedback('fb5', false, '❌ Eén of meer raadsels zijn nog niet juist opgelost. Denk samen na!');
+        return;
+      }
+      if (d !== 4) {
+        showFeedback('fb5', false, '⚠️ De drie raadsels kloppen (STOEL, BOEK, KIWI)! Tel de letters op (5 + 4 + 4 = 13) en tel dan 1 + 3 op.');
+        return;
+      }
+      recordSolved(4, 4);
+      showFeedback('fb5', true, '✅ Sterk speurwerk! 5 + 4 + 4 = 13 en 1 + 3 = <strong>4</strong>!');
+    }
+
+    // Task 6: Order
+    function renderOrderList() {
+      const container = document.getElementById('orderList');
+      container.innerHTML = '';
+      orderSentences.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'order-item';
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="order-num">${index + 1}</span>
+            <span>${item.text}</span>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="moveOrder(${index}, -1)" ${index === 0 ? 'disabled' : ''}>⬆️</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="moveOrder(${index}, 1)" ${index === orderSentences.length - 1 ? 'disabled' : ''}>⬇️</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= orderSentences.length) return;
+      const temp = orderSentences[index];
+      orderSentences[index] = orderSentences[target];
+      orderSentences[target] = temp;
+      renderOrderList();
+    }
+
+    function checkTask6() {
+      const d = parseInt(document.getElementById('digit_6').value, 10);
+      const isOrderOk = orderSentences.every((item, idx) => item.id === idx + 1);
+
+      if (!isOrderOk) {
+        showFeedback('fb6', false, '❌ De volgorde van de dag klopt nog niet helemaal. Wat doe je eerst als je wakker wordt?');
+        return;
+      }
+      if (d !== 3) {
+        showFeedback('fb6', false, '⚠️ De volgorde staat helemaal juist! Tel nu hoeveel woorden er in zin 1 (<em>"Ik sta op."</em>) staan.');
+        return;
+      }
+      recordSolved(5, 3);
+      showFeedback('fb6', true, '✅ Juiste volgorde! "Ik sta op." telt <strong>3</strong> woorden. Het zesde cijfer is <strong>3</strong>!');
+    }
+
+    // Task 7: Emoji
+    function checkTask7() {
+      const e1 = norm(document.getElementById('q7_1').value);
+      const e2 = norm(document.getElementById('q7_2').value);
+      const e3 = norm(document.getElementById('q7_3').value);
+      const e4 = norm(document.getElementById('q7_4').value);
+      const d = parseInt(document.getElementById('digit_7').value, 10);
+
+      const ok1 = e1 === 'school';
+      const ok2 = e2 === 'potlood';
+      const ok3 = e3 === 'boeken' || e3 === 'boek';
+      const ok4 = e4 === 'leerkracht' || e4 === 'juf' || e4 === 'meester' || e4 === 'leraar';
+
+      if (!ok1 || !ok2 || !ok3 || !ok4) {
+        showFeedback('fb7', false, '❌ Controleer de 4 emoji-woorden nog eens goed.');
+        return;
+      }
+      if (d !== 4) {
+        showFeedback('fb7', false, '⚠️ De woorden zijn juist! Tel nu de medeklinkers in <strong>POTLOOD</strong> (p, t, l, d).');
+        return;
+      }
+      recordSolved(6, 4);
+      showFeedback('fb7', true, '✅ Top! POTLOOD heeft <strong>4</strong> medeklinkers. Jullie zevende cijfer is <strong>4</strong>!');
+    }
+
+    // Task 8: Letter code
+    function checkTask8() {
+      const c1 = norm(document.getElementById('q8_1').value);
+      const c2 = norm(document.getElementById('q8_2').value);
+      const c3 = norm(document.getElementById('q8_3').value);
+      const d = parseInt(document.getElementById('digit_8').value, 10);
+
+      if (c1 !== 'school' || c2 !== 'boek' || c3 !== 'klas') {
+        showFeedback('fb8', false, '❌ Eén of meer woorden zijn nog niet juist ontcijferd. Gebruik de alfabet-hulp bovenaan.');
+        return;
+      }
+      if (d !== 3) {
+        showFeedback('fb8', false, '⚠️ De woorden zijn juist! Reken nu O : E uit (O = 15 en E = 5 → 15 : 5).');
+        return;
+      }
+      recordSolved(7, 3);
+      showFeedback('fb8', true, '✅ Fantastisch! 15 : 5 = <strong>3</strong>. Jullie hebben nu alle 8 cijfers verzameld!');
+    }
+
+    // Final Vault
+    function renderVaultInputs() {
+      const container = document.getElementById('vaultInputs');
+      container.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.min = '0';
+        inp.max = '9';
+        inp.className = 'vault-digit';
+        inp.id = 'vault_' + i;
+        inp.placeholder = '?';
+        container.appendChild(inp);
+      }
+    }
+
+    function fillVaultFromTracker() {
+      for (let i = 0; i < 8; i++) {
+        const inp = document.getElementById('vault_' + i);
+        if (inp && solvedDigits[i] !== null) {
+          inp.value = solvedDigits[i];
+        }
+      }
+    }
+
+    function checkFinalVault() {
+      let allMatch = true;
+      for (let i = 0; i < 8; i++) {
+        const val = parseInt(document.getElementById('vault_' + i).value, 10);
+        if (val !== SECRET_CODE[i]) {
+          allMatch = false;
+        }
+      }
+
+      if (!allMatch) {
+        showFeedback('vaultFeedback', false, '🔒 De code klopt nog niet helemaal. Controleer welke opdracht nog een ander cijfer nodig heeft!');
+        document.getElementById('victoryBox').classList.add('hidden');
+        return;
+      }
+
+      if (timerInterval) clearInterval(timerInterval);
+      showFeedback('vaultFeedback', true, '🔓 KLIK! Het slot springt open! De geheime code <strong>5 – 3 – 4 – 7 – 4 – 3 – 4 – 3</strong> is juist!');
+      const vbox = document.getElementById('victoryBox');
+      vbox.classList.remove('hidden');
+
+      if (timerEnabled) {
+        const minsLeft = Math.floor(totalSeconds / 60);
+        const secsLeft = totalSeconds % 60;
+        document.getElementById('finalTimeNote').textContent = `⏱️ Resterende tijd op de klok: ${minsLeft} minuten en ${secsLeft} seconden.`;
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm('Wil je alle antwoorden wissen en het spel opnieuw starten?')) return;
+      solvedDigits = [null, null, null, null, null, null, null, null];
+      document.querySelectorAll('input[type="text"], input[type="number"]').forEach(el => el.value = '');
+      document.querySelectorAll('select').forEach(el => {
+        if (el.id !== 'timerChoice') el.value = '';
+      });
+      document.querySelectorAll('.feedback').forEach(el => el.classList.remove('show'));
+      document.getElementById('victoryBox').classList.add('hidden');
+      clearWordsearchSelection();
+      setTimerMinutes(document.getElementById('timerChoice').value);
+      goToStep(0);
+    }
+
+    // Teacher Modal
+    function openTeacherModal() {
+      document.getElementById('teacherModal').classList.add('open');
+      document.getElementById('teacherPinInput').value = '';
+      document.getElementById('pinError').classList.add('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').classList.remove('open');
+    }
+
+    function unlockTeacher() {
+      const pin = document.getElementById('teacherPinInput').value.trim();
+      if (pin === '1234') {
+        document.getElementById('teacherPinView').classList.add('hidden');
+        document.getElementById('teacherContentView').classList.remove('hidden');
+      } else {
+        document.getElementById('pinError').classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
